@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dog Breeds</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <h1>Dog Breeds</h1>
+      <p>Consulte informacoes de racas e veja imagens em um carrossel.</p>
+    </header>
+
+    <section class="controls">
+      <label for="breedSelect">Selecione uma raca:</label>
+      <select id="breedSelect" disabled>
+        <option value="">Carregando racas...</option>
+      </select>
+      <p id="statusMessage" class="status-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="content">
+      <article class="panel info-panel" aria-labelledby="infoTitle">
+        <h2 id="infoTitle">Informacoes da raca</h2>
+        <dl id="breedDetails" class="breed-details">
+          <div class="placeholder">
+            <dt>Raca</dt>
+            <dd>Selecione uma raca para visualizar os detalhes.</dd>
+          </div>
+        </dl>
+      </article>
+
+      <article class="panel gallery-panel" aria-labelledby="galleryTitle">
+        <h2 id="galleryTitle">Galeria de imagens</h2>
+
+        <div class="carousel" aria-live="polite">
+          <button id="prevImageBtn" type="button" class="carousel-btn" aria-label="Imagem anterior" disabled>
+            Anterior
+          </button>
+
+          <div class="carousel-frame">
+            <img id="breedImage" src="" alt="" hidden>
+            <p id="imageFallbackMessage" class="gallery-message">Selecione uma raca para carregar imagens.</p>
+          </div>
+
+          <button id="nextImageBtn" type="button" class="carousel-btn" aria-label="Proxima imagem" disabled>
+            Proxima
+          </button>
+        </div>
+
+        <p id="carouselCounter" class="carousel-counter">0 / 0</p>
+      </article>
+    </section>
+  </main>
+
+  <script src="./assets/js/csv-parser.js"></script>
+  <script src="./assets/js/breed-mapping.js"></script>
+  <script src="./assets/js/dog-api.js"></script>
+  <script src="./assets/js/carousel.js"></script>
+  <script src="./assets/js/app.js"></script>
+</body>
+</html>
